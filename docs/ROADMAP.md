@@ -10,7 +10,7 @@ Repo + `main`/`develop` branches, this doc set, and the two stack-mismatch fixes
 
 ## Phase 1 — Deterministic core (no AI)
 
-- [ ] Postgres schema live — `learner`, `deck`, `card`, `srs_state`, `attempt` at minimum (`database-specialist`)
+- [~] Postgres schema live — `learner`, `deck`, `card`, `srs_state`, `attempt` at minimum (`database-specialist`) — in progress on `feature/database-schema`; built the full 8-model set from `ARCHITECTURE.md` (adds `weakness`, `session`, `agent_run`) in one pass instead of Phase-1-minimum-only
 - [ ] NestJS API skeleton (`backend-specialist`, using its Next.js/NestJS-corrected defaults from Phase 0)
 - [ ] Next.js UI skeleton (`frontend-specialist`, same note)
 - [ ] `pepe-retrieval` skill (`app-skill-builder`) — replaces the old static `DB` array with real SRS scheduling + persistence; use the existing Drill tab in `interview_prep_celson.html` as the UX reference (see `LEGACY-EXTRACTION.md`)

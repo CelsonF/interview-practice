@@ -1,0 +1,27 @@
+{
+  "name": "interview-practice-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prisma schema, migrations, and seed data for the interview-practice English-learning app. NestJS API app to be added separately.",
+  "scripts": {
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "db:seed": "ts-node --transpile-only prisma/seed.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.4",
+    "prisma": "^6.19.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.2"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "dotenv": "^17.4.2"
+  },
+  "allowScripts": {
+    "prisma@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "@prisma/client@6.19.3": true
+  }
+}

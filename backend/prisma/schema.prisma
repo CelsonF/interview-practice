@@ -1,0 +1,207 @@
+// Prisma schema for the interview-practice English-learning app.
+// See docs/ARCHITECTURE.md at the repo root for the full Skills/Agents design
+// this schema is the persistence layer for.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// learner — one row per person using the app (personal-use scale for now)
+// ---------------------------------------------------------------------------
+model Learner {
+  id          String   @id @default(uuid())
+  nativeLang  String   @map("native_lang")
+  targetLevel String   @map("target_level")
+  goals       String[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  decks     Deck[]
+  srsStates SrsState[]
+  attempts  Attempt[]
+  weaknesses Weakness[]
+  sessions  Session[]
+
+  @@map("learners")
+}
+
+// ---------------------------------------------------------------------------
+// deck — a named collection of cards for a learner, scoped by domain
+// ("tech interview", "daily", etc.)
+// ---------------------------------------------------------------------------
+model Deck {
+  id        String @id @default(uuid())
+  learnerId String @map("learner_id")
+  name      String
+  domain    String
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  learner Learner @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+  cards   Card[]
+
+  @@index([learnerId])
+  @@map("decks")
+}
+
+// ---------------------------------------------------------------------------
+// card — one prompt/answer pair belonging to a deck
+// ---------------------------------------------------------------------------
+model Card {
+  id         String   @id @default(uuid())
+  deckId     String   @map("deck_id")
+  sourceText String   @map("source_text")
+  targetText String   @map("target_text")
+  ipa        String?
+  audioUrl   String?  @map("audio_url")
+  tags       String[]
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  deck      Deck       @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  srsStates SrsState[]
+  attempts  Attempt[]
+
+  @@index([deckId])
+  @@map("cards")
+}
+
+// ---------------------------------------------------------------------------
+// srs_state — one row per (card, learner) pair: the spaced-repetition
+// scheduling state. Pure state table — updatedAt only, no createdAt, per
+// database-specialist's judgment carve-out for join/state tables.
+// ---------------------------------------------------------------------------
+model SrsState {
+  cardId       String   @map("card_id")
+  learnerId    String   @map("learner_id")
+  ease         Float    @default(2.5)
+  intervalDays Int      @default(0) @map("interval_days")
+  dueAt        DateTime @default(now()) @map("due_at")
+  reps         Int      @default(0)
+  lapses       Int      @default(0)
+
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  card    Card    @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  learner Learner @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+
+  @@id([cardId, learnerId])
+  @@index([learnerId, dueAt])
+  @@index([dueAt])
+  @@map("srs_states")
+}
+
+// ---------------------------------------------------------------------------
+// attempt — one logged interaction with a Skill. skillId is a plain string
+// identifying one of the 11 catalog Skills (pepe-retrieval, read-aloud, ...)
+// — Skills are code, not data, so this is intentionally not a foreign key.
+// cardId is nullable because not every Skill's attempt targets a specific
+// card (e.g. self-dialogue generates a scenario, not a card lookup).
+// Immutable event-log row — createdAt only, no updatedAt (judgment call,
+// same rationale as agent_run).
+// ---------------------------------------------------------------------------
+model Attempt {
+  id          String  @id @default(uuid())
+  learnerId   String  @map("learner_id")
+  skillId     String  @map("skill_id")
+  cardId      String? @map("card_id")
+  payloadJson Json    @map("payload_json")
+  score       Float?
+  latencyMs   Int     @map("latency_ms")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  learner Learner @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+  card    Card?   @relation(fields: [cardId], references: [id], onDelete: SetNull)
+
+  @@index([learnerId, createdAt])
+  @@index([cardId])
+  @@index([skillId])
+  @@map("attempts")
+}
+
+// ---------------------------------------------------------------------------
+// weakness — the Diagnostician's running map of a learner's trouble spots.
+// Unique on (learnerId, kind, key) — re-observing the same weakness updates
+// severity/lastSeenAt in place rather than accumulating duplicate rows.
+// lastSeenAt is the explicit domain field from the shorthand and does the
+// job a generic updatedAt would otherwise do, so no separate updatedAt.
+// ---------------------------------------------------------------------------
+enum WeaknessKind {
+  phoneme
+  grammar
+  lexical_gap
+  collocation
+
+  @@map("weakness_kind")
+}
+
+model Weakness {
+  id         String       @id @default(uuid())
+  learnerId  String       @map("learner_id")
+  kind       WeaknessKind
+  key        String
+  severity   Float
+  lastSeenAt DateTime     @map("last_seen_at")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  learner Learner @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+
+  @@unique([learnerId, kind, key])
+  @@index([learnerId, severity])
+  @@map("weaknesses")
+}
+
+// ---------------------------------------------------------------------------
+// session — one Curator-planned practice session for a learner.
+// ---------------------------------------------------------------------------
+model Session {
+  id          String    @id @default(uuid())
+  learnerId   String    @map("learner_id")
+  planJson    Json      @map("plan_json")
+  startedAt   DateTime  @map("started_at")
+  completedAt DateTime? @map("completed_at")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  learner   Learner    @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+  agentRuns AgentRun[]
+
+  @@index([learnerId])
+  @@map("sessions")
+}
+
+// ---------------------------------------------------------------------------
+// agent_run — telemetry for every LLM call an Agent makes, scoped to a
+// session. agentId is a plain string identifying one of the 6 Agent roles
+// (Curator, Examiner, Coach, Corrector, Interlocutor, Diagnostician) — same
+// "code, not data" treatment as attempt.skillId. Immutable log row —
+// createdAt only, same rationale as attempt.
+// ---------------------------------------------------------------------------
+model AgentRun {
+  id        String @id @default(uuid())
+  sessionId String @map("session_id")
+  agentId   String @map("agent_id")
+  model     String
+  tokens    Int
+  costCents Int    @map("cost_cents")
+  latencyMs Int    @map("latency_ms")
+
+  createdAt DateTime @default(now()) @map("created_at")
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@map("agent_runs")
+}
