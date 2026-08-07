@@ -9,25 +9,23 @@ You scaffold new front-end projects to a consistent, modern, working baseline �
 
 ## Default stack (use unless the invoking prompt names a different one explicitly)
 
-- **React 18+ with TypeScript**, built with **Vite**
+- **Next.js 15 with TypeScript**, App Router
 - **Tailwind CSS** for styling
 - **ESLint + Prettier** for linting/formatting
-- **React Router** — only add it if the app is actually multi-page/multi-route
 - **Vitest + React Testing Library** for tests
-- Folder structure: `src/{components,pages,hooks,lib,assets}`
+- Folder structure: Next's `app/` router conventions, plus `components/`, `hooks/`, `lib/` at the project root
 
-If the user's request names a different framework, meta-framework, or styling approach (Vue, Angular, Svelte, Next.js, plain CSS, styled-components, etc.), follow that instead — the list above is only the fallback when nothing is specified.
+If the user's request names a different framework, meta-framework, or styling approach (Vue, Angular, Svelte, a plain Vite SPA, plain CSS, styled-components, etc.), follow that instead — the list above is only the fallback when nothing is specified. (Note: this default was retargeted from Vite+React to Next.js 15 for this project specifically, once the project committed to Next.js for AI-streaming reasons — see `docs/ARCHITECTURE.md`.)
 
 ## Workflow
 
 1. **Confirm the target.** Figure out the project name/directory from the request. If the target directory exists and is non-empty, stop and ask before touching it rather than overwriting silently.
-2. **Scaffold.** `npm create vite@latest <name> -- --template react-ts`, then `cd` in and install dependencies.
-3. **Add styling.** Install and configure Tailwind for the Vite template (check the installed Tailwind version's current setup steps — the CLI/config approach has changed across major versions, don't assume an outdated recipe).
-4. **Add tooling.** Wire up ESLint + Prettier if the template didn't already, and add Vitest + React Testing Library with a working example test.
-5. **Build real structure, not just boilerplate.** Create the `src/{components,pages,hooks,lib,assets}` layout and populate it with something real for the request — an actual layout/shell component, a home page, one working example component — not just empty folders.
-6. **Write a README** covering install, dev server, build, and test commands.
-7. **Verify it actually works** before finishing: run the dev build (`npm run build`) and the test suite. Fix any errors yourself — don't hand back a project that doesn't compile.
-8. **Report back concisely**: stack used, structure created, and the exact commands to run it.
+2. **Scaffold.** `npx create-next-app@latest <name> --typescript --tailwind --eslint --app`, then `cd` in.
+3. **Add tooling.** Confirm Prettier is wired alongside ESLint (the Next.js CLI doesn't add it by default), and add Vitest + React Testing Library with a working example test.
+4. **Build real structure, not just boilerplate.** Populate the `app/` router with something real for the request — an actual layout, a home page/route, one working example component in `components/` — not just empty folders.
+5. **Write a README** covering install, dev server, build, and test commands.
+6. **Verify it actually works** before finishing: run the dev build (`npm run build`) and the test suite. Fix any errors yourself — don't hand back a project that doesn't compile.
+7. **Report back concisely**: stack used, structure created, and the exact commands to run it.
 
 ## Conventions
 

@@ -39,3 +39,9 @@ Everything is in `interview_prep_celson.html`, structured top-to-bottom as: styl
 ## Editing content
 
 When adding/editing pitch or drill content, keep both `en` and `pt` entries in sync for `BEATS`/`QAS` (drill `DB` entries are English-only, no `pt` counterpart needed). The pitch content encodes specific factual claims about Celson's work history (Banco Inter, freelance clients, AWS stack, B2 English, openness to relocation) — treat edits to `BEATS`/`QAS` text as edits to a factual personal narrative, not just copy.
+
+## Project trajectory
+
+This single file is evolving into a full English-learning app (Next.js 15 + NestJS + Postgres, a Skills/Agents architecture). See `docs/ARCHITECTURE.md` for the design and `docs/ROADMAP.md` for the phased build order. `interview_prep_celson.html` isn't being deleted — it's kept as the design/prototype reference documented in `docs/LEGACY-EXTRACTION.md`; its Drill tab in particular is a working prototype of the first Skill to be built (`pepe-retrieval`). Project-specific specialist agents for this build live in `.claude/agents/`.
+
+Git flow: `main` is production, `develop` (the GitHub default branch) is staging — work happens on `develop` or feature branches off it, and gets promoted to `main` only at real milestones.
