@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Prep — Celson</title>
+<style>
+:root{
+  --ink:#14161a;--panel:#1e2126;--panel2:#262a30;--panel3:#2f343b;
+  --amber:#f5a623;--amber-d:#c77f16;
+  --paper:#e8e6e1;--muted:#8a8f98;--line:#31353c;
+  --java:#e8873f;--cs:#9b7ede;--react:#5ac8e6;--ng:#e05c5c;
+  --green:#5fbf7a;--red:#e06666;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--paper);
+  font-family:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 88% -6%,rgba(245,166,35,.07),transparent 45%)}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 90px}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:70;background:rgba(20,22,26,.96);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:10px 16px}
+.hbar{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:13px;white-space:nowrap}.logo span{color:var(--amber)}
+.xpwrap{flex:1;min-width:150px}
+.xptop{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-bottom:3px}
+.xptop b{color:var(--amber)}
+.xpbar{height:6px;background:var(--panel2);border-radius:6px;overflow:hidden}
+.xpfill{height:100%;width:0;background:linear-gradient(90deg,var(--amber-d),var(--amber));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.savedot{font-size:10px;color:var(--muted);white-space:nowrap}
+
+/* ---------- main tabs ---------- */
+.maintabs{display:flex;gap:6px;padding:14px 0 0;position:sticky;top:52px;z-index:60;background:var(--ink)}
+.mt{flex:1;background:var(--panel);border:1px solid var(--line);color:var(--muted);
+  padding:12px 14px;border-radius:10px 10px 0 0;cursor:pointer;font-family:inherit;font-size:13px;
+  font-weight:800;transition:.18s;border-bottom:2px solid transparent;text-align:center}
+.mt:hover{color:var(--paper)}
+.mt.on{background:var(--panel2);color:var(--amber);border-bottom-color:var(--amber)}
+.mt small{display:block;font-size:9.5px;font-weight:600;color:var(--muted);margin-top:2px;letter-spacing:.4px}
+.mt.on small{color:var(--amber-d)}
+.pane{display:none;animation:fade .28s ease}
+.pane.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+.hero{padding:30px 0 20px;border-bottom:1px solid var(--line)}
+.kick{font-size:10.5px;letter-spacing:3px;color:var(--amber-d);font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(26px,5.8vw,40px);font-weight:800;line-height:1.06;margin:10px 0 12px;letter-spacing:-.8px}
+h1 em{font-style:normal;color:var(--amber)}
+.lead{color:var(--muted);font-size:13.5px;max-width:640px}.lead b{color:var(--paper)}
+h2{font-size:11.5px;letter-spacing:1.6px;color:var(--amber-d);text-transform:uppercase;margin:30px 0 13px;font-weight:800}
+
+.btn{background:var(--panel);border:1px solid var(--line);color:var(--paper);font-family:inherit;
+  font-size:11.5px;font-weight:700;padding:9px 13px;border-radius:8px;cursor:pointer;transition:.15s}
+.btn:hover{border-color:var(--amber-d)}
+.btn.on{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.spk{background:rgba(245,166,35,.12);border:1px solid var(--amber-d);color:var(--amber);
+  border-radius:6px;width:28px;height:26px;cursor:pointer;font-size:12px;transition:.15s;flex-shrink:0}
+.spk:hover{background:var(--amber);color:var(--ink)}
+
+/* ---------- PITCH ---------- */
+.pctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0 4px}
+.lang{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:3px}
+.lang button{background:none;border:none;color:var(--muted);font-family:inherit;font-size:11px;
+  font-weight:700;padding:6px 14px;border-radius:6px;cursor:pointer;transition:.15s}
+.lang button.on{background:var(--amber);color:var(--ink)}
+.timer{font-size:15px;font-weight:800;color:var(--green);min-width:52px}
+.beat{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber-d);
+  border-radius:10px;padding:15px 17px;margin-bottom:10px;transition:.18s}
+.beat:hover{border-left-color:var(--amber)}
+.bhead{display:flex;align-items:center;gap:11px;margin-bottom:9px;flex-wrap:wrap}
+.bnum{background:var(--amber);color:var(--ink);font-size:10px;font-weight:800;width:22px;height:22px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.btitle{font-size:12.5px;font-weight:800;letter-spacing:.4px}
+.bgoal{font-size:10.5px;color:var(--muted);font-style:italic}
+.btext{font-size:14px;line-height:1.72;background:var(--panel2);border-radius:8px;padding:13px 15px}
+.bnote{font-size:11.5px;color:var(--muted);margin-top:9px;padding-left:11px;border-left:2px solid var(--line);font-style:italic}
+.full{background:var(--panel);border:1px solid var(--amber-d);border-radius:12px;padding:18px}
+.full p{font-size:14px;line-height:1.8;margin-bottom:12px}.full p:last-child{margin-bottom:0}
+.fhead{display:flex;align-items:center;gap:10px;margin-bottom:13px;flex-wrap:wrap}
+.fhead h3{font-size:12px;color:var(--amber);letter-spacing:1px}
+.wc{font-size:10.5px;color:var(--muted);margin-left:auto}
+.qa{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
+.qah{padding:14px 16px;cursor:pointer;display:flex;gap:11px;align-items:flex-start}
+.qah .qq{flex:1;font-size:13.5px;font-weight:700;line-height:1.45}
+.qah .ar{color:var(--amber);font-size:12px;transition:.25s;flex-shrink:0;margin-top:2px}
+.qa.open .qah .ar{transform:rotate(90deg)}
+.qab{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.qa.open .qab{max-height:700px}
+.qai{padding:0 16px 16px;border-top:1px dashed var(--line)}
+.ansbox{font-size:13.5px;line-height:1.72;background:var(--panel2);border-radius:8px;padding:13px 15px;margin-top:13px}
+.warn{font-size:11.5px;color:var(--muted);margin-top:10px;padding-left:11px;border-left:2px solid var(--amber-d);font-style:italic}
+.rules{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.rules li{list-style:none;font-size:13px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.rules li:last-child{border:0;padding-bottom:0}
+.rules li b{color:var(--paper)}.rules li span{color:var(--amber);font-weight:800;margin-right:7px}
+
+/* ---------- DRILL ---------- */
+.toolbar{position:sticky;top:118px;z-index:50;background:var(--ink);padding:12px 0 10px;
+  border-bottom:1px solid var(--line);margin-bottom:16px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:7px 13px;
+  border-radius:20px;cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:700;transition:.16s;
+  display:flex;align-items:center;gap:7px}
+.chip:hover{color:var(--paper);border-color:var(--amber-d)}
+.chip.on{color:var(--ink)}
+.chip .dot{width:7px;height:7px;border-radius:50%}
+.chip .ct{opacity:.65;font-weight:600;font-size:10.5px}
+.chip[data-s=all].on{background:var(--amber);border-color:var(--amber)}
+.chip[data-s=java].on{background:var(--java);border-color:var(--java)}
+.chip[data-s=csharp].on{background:var(--cs);border-color:var(--cs)}
+.chip[data-s=react].on{background:var(--react);border-color:var(--react)}
+.chip[data-s=angular].on{background:var(--ng);border-color:var(--ng)}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=search]{flex:1;min-width:170px;background:var(--panel);border:1px solid var(--line);
+  color:var(--paper);font-family:inherit;font-size:12.5px;padding:9px 13px;border-radius:8px}
+input[type=search]:focus{outline:none;border-color:var(--amber-d)}
+.count{font-size:11px;color:var(--muted);margin-bottom:12px}.count b{color:var(--amber)}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:11px;overflow:hidden;transition:.18s}
+.q:hover{border-color:var(--panel3)}
+.q.known{border-left:3px solid var(--green)}
+.q.review{border-left:3px solid var(--amber)}
+.qhead{padding:15px 17px;cursor:pointer;display:flex;gap:12px;align-items:flex-start}
+.tag{font-size:9.5px;font-weight:800;letter-spacing:.6px;padding:3px 8px;border-radius:5px;
+  text-transform:uppercase;flex-shrink:0;margin-top:2px}
+.tag.java{background:rgba(232,135,63,.16);color:var(--java)}
+.tag.csharp{background:rgba(155,126,222,.16);color:var(--cs)}
+.tag.react{background:rgba(90,200,230,.16);color:var(--react)}
+.tag.angular{background:rgba(224,92,92,.16);color:var(--ng)}
+.qtext{flex:1;font-size:14px;font-weight:600;line-height:1.45}
+.qnum{font-size:10.5px;color:var(--muted);flex-shrink:0;margin-top:3px;font-weight:700}
+.qbody{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.q.open .qbody{max-height:1400px}
+.inner{padding:0 17px 16px;border-top:1px dashed var(--line)}
+.alabel{font-size:10px;letter-spacing:1.4px;color:var(--amber-d);font-weight:800;margin:14px 0 7px;
+  display:flex;align-items:center;gap:8px}
+.answer{font-size:13.5px;line-height:1.68;background:var(--panel2);border-radius:9px;padding:13px 15px}
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.term{background:var(--panel3);border-radius:6px;padding:5px 9px;font-size:11px}
+.term b{color:var(--amber)}.term i{color:var(--muted);font-style:normal}
+.tipbox{font-size:11.5px;color:var(--muted);margin-top:11px;padding-left:11px;border-left:2px solid var(--line);font-style:italic}
+.marks{display:flex;gap:7px;margin-top:14px}
+.marks button{flex:1;font-family:inherit;font-size:11px;font-weight:700;padding:8px;border-radius:7px;
+  cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--muted);transition:.15s}
+.marks .k:hover,.marks .k.on{border-color:var(--green);color:var(--green)}
+.marks .r:hover,.marks .r.on{border-color:var(--amber);color:var(--amber)}
+.empty{text-align:center;padding:50px 20px;color:var(--muted);font-size:13px}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(130px);
+  background:var(--amber);color:var(--ink);padding:11px 20px;border-radius:11px;font-weight:800;
+  font-size:13px;box-shadow:0 10px 30px rgba(245,166,35,.28);transition:.4s cubic-bezier(.2,.9,.2,1);z-index:100}
+.toast.show{transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--muted);font-size:10.5px;margin-top:38px;padding-top:18px;border-top:1px solid var(--line)}
+.pt,.en{display:none}
+body.lang-pt .pt{display:block}body.lang-en .en{display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(max-width:560px){.mt{font-size:11.5px;padding:10px 8px}.toolbar{top:126px}}
+</style>
+</head>
+<body class="lang-en">
+<header>
+  <div class="hbar">
+    <div class="logo">CELSON<span>'s</span> · interview prep</div>
+    <div class="xpwrap">
+      <div class="xptop"><span id="lvlName">Level 1 · Push</span><span><b id="xpNow">0</b>/<span id="xpNext">100</span> XP</span></div>
+      <div class="xpbar"><div class="xpfill" id="xpFill"></div></div>
+    </div>
+    <div class="savedot" id="saveDot">·</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="maintabs">
+    <button class="mt on" onclick="tab('pitch')" id="mtPitch">🎤 Minha história<small>pitch de 60 segundos</small></button>
+    <button class="mt" onclick="tab('drill')" id="mtDrill">⚡ Treino de stack<small>80 questões · EN</small></button>
+  </div>
+
+  <!-- ============ PITCH ============ -->
+  <section class="pane on" id="p-pitch">
+    <div class="hero">
+      <div class="kick">Tell me about yourself · 60–75 segundos</div>
+      <h1>Sua história,<br>em <em>quatro</em> blocos.</h1>
+      <p class="lead">Decore a <b>estrutura</b>, não o texto. Se você souber os quatro blocos, improvisa em qualquer idioma e nunca trava. Use o timer: passou de 90 segundos, você está se perdendo.</p>
+    </div>
+
+    <div class="pctrl">
+      <div class="lang">
+        <button class="on" onclick="setLang('en')" id="bEn">EN</button>
+        <button onclick="setLang('pt')" id="bPt">PT</button>
+      </div>
+      <button class="btn" onclick="toggleTimer()" id="tBtn">▶ Cronometrar</button>
+      <div class="timer" id="timer">0:00</div>
+    </div>
+
+    <h2>Os quatro blocos</h2>
+    <div id="beats"></div>
+
+    <h2>Script completo — leia em voz alta</h2>
+    <div class="full">
+      <div class="fhead">
+        <h3 id="fTitle">FULL PITCH</h3>
+        <button class="spk" onclick="speakFull()">🔊</button>
+        <span class="wc" id="wc"></span>
+      </div>
+      <div id="fullText"></div>
+    </div>
+
+    <h2>As perguntas difíceis que vêm depois</h2>
+    <div id="qas"></div>
+
+    <h2>Regras de ensaio</h2>
+    <div class="rules"><ul>
+      <li><span>01</span><b>Decore a estrutura, nunca o texto.</b> Decorando palavra por palavra, uma pergunta fora de ordem te derruba.</li>
+      <li><span>02</span><b>Cronometre.</b> 60 a 75 segundos. Passou de 90, é história demais.</li>
+      <li><span>03</span><b>Grave e escute.</b> Você vai ouvir os "ééé" e as frases que se enrolam. Só assim somem.</li>
+      <li><span>04</span><b>Termine sempre no futuro.</b> O último bloco é o gancho pro entrevistador continuar.</li>
+      <li><span>05</span><b>Ensaie em pé.</b> Muda a respiração e a projeção da voz. Parece bobo, funciona.</li>
+    </ul></div>
+  </section>
+
+  <!-- ============ DRILL ============ -->
+  <section class="pane" id="p-drill">
+    <div class="hero">
+      <div class="kick">80 questions · answer out loud, in English</div>
+      <h1>Say it<br><em>before</em> you read it.</h1>
+      <p class="lead">Leia a pergunta, <b>responda em voz alta em inglês</b>, e só então revele a resposta-modelo. Marque <b>Got it</b> ou <b>Review</b>. O progresso salva sozinho.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips" id="chips"></div>
+      <div class="row2">
+        <input type="search" id="search" placeholder="Buscar tópico — solid, async, hooks, signals...">
+        <button class="btn" id="btnReview" onclick="toggleReview()">Só revisão</button>
+        <button class="btn" onclick="shuffleQs()">Embaralhar</button>
+        <button class="btn" onclick="collapseAll()">Fechar tudo</button>
+      </div>
+    </div>
+    <div class="count" id="count"></div>
+    <div id="list"></div>
+  </section>
+
+  <footer>Celson's Corporation · interview prep<br>Estrutura decorada, texto improvisado. Fale primeiro, revele depois.</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const LEVELS=["Push","Ollie","Kickflip","Manual","Grind","Boardslide","360 Flip","Nollie","Switch","Lendário"];
+const STACKS={java:"Java",csharp:"C# / .NET",react:"React",angular:"Angular"};
+
+/* ============ PITCH DATA ============ */
+const BEATS={
+ en:[
+  {t:"NOW — who you are today",g:"uma frase, sem rodeio",
+   x:"I'm a backend engineer with almost twelve years of experience, mostly in Java.",
+   n:"Comece pelo presente. Nunca comece por 'I was born in...' ou pela faculdade."},
+  {t:"SCALE — your strongest chapter",g:"onde você provou valor",
+   x:"For the last two years I was at Banco Inter, a digital bank, building microservices with Java, Spring Boot and Micronaut. The systems served millions of customers, so most of my work was event-driven architecture with Kafka, performance, and keeping services resilient under high load. I also worked on fraud prevention monitoring and on observability.",
+   n:"'millions of customers' é o número que fica na cabeça dela. Diga sem pressa."},
+  {t:"FOUNDATION — where it came from",g:"amplitude, em 15 segundos",
+   x:"Before that I spent about five years in enterprise environments, working with both Java and C# on .NET. That's where I learned relational databases deeply and worked a lot on modernizing legacy systems.",
+   n:"Bloco curto. Só existe pra provar que sua base é sólida e que você não é de uma stack só."},
+  {t:"NOW WHAT — why you're here",g:"o gancho, termina no futuro",
+   x:"Right now I'm freelancing, building multi-tenant SaaS products end to end, which keeps me close to the full stack. What I'm looking for is a senior backend role where I can go deeper in distributed systems, with an international team. That's exactly why this opportunity caught my attention.",
+   n:"Sempre termine apontando pra vaga dela. Isso convida a próxima pergunta."}
+ ],
+ pt:[
+  {t:"AGORA — quem você é hoje",g:"uma frase, sem rodeio",
+   x:"Sou engenheiro de software backend com quase doze anos de experiência, com foco em Java.",
+   n:"Comece pelo presente. Nunca comece por 'nasci em...' ou pela faculdade."},
+  {t:"ESCALA — seu capítulo mais forte",g:"onde você provou valor",
+   x:"Nos últimos dois anos eu estive no Banco Inter, construindo microsserviços com Java, Spring Boot e Micronaut. Eram sistemas usados por milhões de clientes, então boa parte do meu trabalho era arquitetura orientada a eventos com Kafka, performance e resiliência sob alto volume. Também atuei em monitoramento voltado a prevenção a fraudes e em observabilidade.",
+   n:"'milhões de clientes' é o número que fica na cabeça dela. Diga sem pressa."},
+  {t:"BASE — de onde isso veio",g:"amplitude, em 15 segundos",
+   x:"Antes disso foram cerca de cinco anos em ambientes corporativos, trabalhando tanto com Java quanto com C# e .NET. Foi ali que eu aprendi banco de dados relacional a fundo e trabalhei bastante com modernização de sistemas legados.",
+   n:"Bloco curto. Só existe pra provar que sua base é sólida e que você não é de uma stack só."},
+  {t:"E AGORA — por que você está aqui",g:"o gancho, termina no futuro",
+   x:"Hoje eu atuo como freelancer, construindo produtos SaaS multi-tenant de ponta a ponta, o que me mantém próximo do full stack. O que eu busco agora é uma posição sênior de backend onde eu possa me aprofundar em sistemas distribuídos, com um time internacional. Foi exatamente por isso que essa oportunidade me chamou atenção.",
+   n:"Sempre termine apontando pra vaga dela. Isso convida a próxima pergunta."}
+ ]
+};
+const QAS={
+ en:[
+  {q:"Why did you leave Banco Inter?",a:"It was a great environment to learn scale, and I'm grateful for it. What I started looking for was more autonomy over technical decisions and the flexibility of working remotely. Those weren't things the role could offer at that point, so I decided to move toward work where I own more of the outcome.",w:"Nunca critique a empresa anterior. Enquadre como o que você BUSCA, não como o que faltou lá."},
+  {q:"There's a gap since March — what have you been doing?",a:"It's not really a gap. Since April I've been working as a freelancer with two clients, building SaaS products end to end — backend in Java and Node, front end in React and Next.js. It's been the period where I've had the most ownership over architecture decisions.",w:"Trate como escolha, não como desemprego. Você tem entregas reais pra citar (NeoPostos, seu SaaS)."},
+  {q:"Are you open to relocating to Portugal?",a:"Yes, absolutely. I'm open to relocation and to a process with visa sponsorship. I'd need a reasonable notice period to organize the move, but it's something I've already considered seriously.",w:"Responda com firmeza. Hesitar aqui derruba a candidatura na primeira triagem."},
+  {q:"How would you describe your English?",a:"I'd say B2 — upper intermediate. I'm comfortable in technical discussions, code reviews and daily communication. I read documentation in English every day. I'm still improving on speed in casual conversation, and I practice deliberately for that.",w:"Honestidade calibrada. Não infle pra C1: se a call seguinte for técnica em inglês, o furo aparece."},
+  {q:"The role asks for Azure — your background is AWS.",a:"That's right, my hands-on cloud experience is with AWS — Lambda, S3, SQS, SNS, DynamoDB. The core concepts transfer directly: identity and access, managed services, networking, infrastructure as code. I'd expect a short ramp-up on Azure specifics rather than learning cloud from scratch, and I've made that kind of transition before between stacks.",w:"Nunca minta sobre uma tecnologia. Reconheça, mostre a ponte conceitual, prove com histórico de adaptação."},
+  {q:"What are your salary expectations?",a:"I'd rather understand the full scope and the package first, since this involves relocation. Could you share the range budgeted for the position? Then I can tell you whether it works on my side.",w:"Devolva a pergunta uma vez. Se ela insistir, dê uma FAIXA, nunca um número exato."}
+ ],
+ pt:[
+  {q:"Por que você saiu do Banco Inter?",a:"Foi um ambiente muito bom pra aprender escala, e sou grato por isso. O que eu passei a buscar foi mais autonomia sobre decisões técnicas e a flexibilidade de trabalhar remoto. Isso não era algo que a posição podia oferecer naquele momento, então decidi caminhar para um trabalho onde eu tenho mais responsabilidade sobre o resultado.",w:"Nunca critique a empresa anterior. Enquadre como o que você BUSCA, não como o que faltou lá."},
+  {q:"Tem um intervalo desde março — o que você fez nesse período?",a:"Não é bem um intervalo. Desde abril eu venho atuando como freelancer com dois clientes, construindo produtos SaaS de ponta a ponta — backend em Java e Node, front em React e Next.js. Foi o período em que eu tive mais autonomia sobre decisões de arquitetura.",w:"Trate como escolha, não como desemprego. Você tem entregas reais pra citar (NeoPostos, seu SaaS)."},
+  {q:"Você está aberto a se mudar para Portugal?",a:"Sim, totalmente. Estou aberto a relocation e a um processo com patrocínio de visto. Precisaria de um prazo razoável pra organizar a mudança, mas é algo que eu já considerei com seriedade.",w:"Responda com firmeza. Hesitar aqui derruba a candidatura na primeira triagem."},
+  {q:"Como você descreveria seu inglês?",a:"Eu diria B2, intermediário avançado. Me sinto confortável em discussões técnicas, code reviews e comunicação do dia a dia. Leio documentação em inglês diariamente. Ainda estou melhorando a velocidade em conversa casual, e pratico deliberadamente pra isso.",w:"Honestidade calibrada. Não infle pra C1: se a call seguinte for técnica em inglês, o furo aparece."},
+  {q:"A vaga pede Azure — sua experiência é AWS.",a:"Exato, minha experiência prática de cloud é com AWS — Lambda, S3, SQS, SNS, DynamoDB. Os conceitos centrais transferem direto: identidade e acesso, serviços gerenciados, rede, infraestrutura como código. Eu esperaria uma curva curta nas especificidades do Azure, não aprender cloud do zero — e já fiz esse tipo de transição entre stacks antes.",w:"Nunca minta sobre uma tecnologia. Reconheça, mostre a ponte conceitual, prove com histórico de adaptação."},
+  {q:"Qual sua pretensão salarial?",a:"Eu preferiria entender melhor o escopo completo e o pacote antes, já que envolve relocation. Você poderia compartilhar a faixa prevista para a posição? Aí consigo te dizer se faz sentido do meu lado.",w:"Devolva a pergunta uma vez. Se ela insistir, dê uma FAIXA, nunca um número exato."}
+ ]
+};
+
+/* ============ DRILL DATABASE ============ */
+const DB=[
+{s:"java",q:"What is the difference between an interface and an abstract class, and when do you choose each?",a:"An interface defines a contract without state, and a class can implement many of them. An abstract class can hold state and shared implementation, but a class can only extend one. I reach for an interface when I want to define a capability that unrelated types can share, and for an abstract class when several classes genuinely share the same partial implementation. Since Java 8 interfaces can have default methods, so the gap is smaller, but the state rule still decides it for me.",t:[["contract","contrato"],["state","estado"],["inherit","herdar"]],tip:"Frase de ouro: the state rule decides it."},
+{s:"java",q:"Explain the difference between checked and unchecked exceptions.",a:"Checked exceptions must be declared or handled at compile time, and they represent conditions a caller could reasonably recover from, like a missing file. Unchecked exceptions extend RuntimeException and usually signal a programming error, like a null reference or an invalid argument. In practice I lean toward unchecked exceptions in service layers, because checked exceptions tend to leak implementation details up the call stack and clutter every signature.",t:[["throw / throws","lançar / declara"],["recover","recuperar"],["call stack","pilha de chamadas"]],tip:"'leak up the call stack' é uma expressão que impressiona."},
+{s:"java",q:"What are virtual threads and when would you use them?",a:"Virtual threads are lightweight threads managed by the JVM rather than the operating system, finalized in Java 21. Because parking one costs almost nothing, you can run hundreds of thousands of concurrent tasks with plain blocking code. I would use them for I/O-bound workloads, like a service calling external APIs or a database. They do not help with CPU-bound work, since that is still limited by cores.",t:[["lightweight","leve"],["I/O-bound","limitado por I/O"],["parking","suspender"]],tip:"Diga 'I/O-bound' — é o termo que separa sênior de pleno."},
+{s:"java",q:"Explain the equals and hashCode contract. What breaks if you get it wrong?",a:"If two objects are equal, they must return the same hash code. The reverse is not required, since collisions are allowed. If you override equals without overriding hashCode, objects that are logically equal land in different buckets, so a HashMap lookup silently fails to find an entry you just inserted. That is one of those bugs that only shows up in production with real data.",t:[["override","sobrescrever"],["bucket","balde"],["collision","colisão"]],tip:"O 'silently fails' é o ponto que o entrevistador quer ouvir."},
+{s:"java",q:"What is the difference between HashMap and ConcurrentHashMap?",a:"HashMap is not thread-safe, so concurrent writes can corrupt its internal structure or cause an infinite loop in older versions. ConcurrentHashMap allows concurrent reads without locking and locks only a segment of the map on write, so it scales much better than wrapping a HashMap in synchronized. I use ConcurrentHashMap whenever a map is shared across threads, for example a local cache.",t:[["thread-safe","seguro para threads"],["lock","travar"],["corrupt","corromper"]],tip:""},
+{s:"java",q:"How does garbage collection work, and what can you actually control?",a:"The JVM tracks which objects are still reachable from a set of roots, and reclaims the rest. Modern collectors like G1 or ZGC split work into phases to keep pause times low. What I control is not the collection itself but the pressure I create: object allocation rate, holding references longer than needed, and heap sizing. If I see long pauses I look at the GC logs first, then at whether we are allocating unnecessarily in a hot path.",t:[["reachable","alcançável"],["reclaim","liberar"],["pause time","tempo de pausa"],["heap","heap"]],tip:"'I look at the GC logs first' mostra experiência real."},
+{s:"java",q:"What are records in Java and when would you use one?",a:"A record is an immutable data carrier where the compiler generates the constructor, accessors, equals, hashCode and toString for you. I use them for DTOs, value objects, and anything that just moves data across a boundary. I would not use one when the type needs mutable state or real behavior, because a record is meant to be transparent data, not an object with responsibilities.",t:[["immutable","imutável"],["boilerplate","código repetitivo"],["data carrier","portador de dados"]],tip:""},
+{s:"java",q:"Explain lazy evaluation in the Streams API.",a:"Intermediate operations like map or filter do not execute when you call them. They build a pipeline, and nothing runs until a terminal operation like collect or forEach is invoked. That lets the JVM fuse the operations into a single pass and short-circuit early for things like findFirst. The practical consequence is that a stream without a terminal operation does absolutely nothing, which surprises people debugging.",t:[["pipeline","fluxo"],["short-circuit","curto-circuitar"],["terminal operation","operação terminal"]],tip:""},
+{s:"java",q:"How should Optional be used, and how is it misused?",a:"Optional is meant as a return type to make absence explicit, so the caller cannot ignore it. The common misuse is calling get without checking, which just moves the null pointer exception somewhere else. I also avoid Optional as a field or as a method parameter, since it adds indirection without buying anything. My default is orElseThrow with a meaningful exception, or map and orElse for a fallback.",t:[["absence","ausência"],["indirection","indireção"],["fallback","reserva"]],tip:"'moves the NPE somewhere else' é uma boa sacada."},
+{s:"java",q:"Why does immutability matter in a concurrent system?",a:"An immutable object cannot change after construction, so it is inherently thread-safe. No locks, no defensive copies, no visibility problems between threads. In a concurrent service that removes an entire class of bugs. The cost is allocation, since every change creates a new object, but in most systems that is far cheaper than debugging a race condition.",t:[["race condition","condição de corrida"],["defensive copy","cópia defensiva"],["allocation","alocação"]],tip:""},
+{s:"java",q:"Explain the Single Responsibility Principle with a real example.",a:"A class should have one reason to change. I once had a service that fetched customer data, formatted a report and sent the email. Three different reasons to change lived in one class, so every small change risked breaking the others. I split it into a data service, a formatter and a notifier. Each one became testable in isolation, and the change that came later only touched the formatter.",t:[["reason to change","motivo para mudar"],["in isolation","isoladamente"],["split","dividir"]],tip:"Sempre traga um exemplo real — querem a história, não a definição."},
+{s:"java",q:"What does the Open/Closed Principle mean in practice?",a:"Code should be open for extension but closed for modification. In practice that means when a new case arrives, I add a new implementation rather than adding another branch to an existing if-else chain. A payment processor is the classic example: instead of a switch over payment types, each type implements a common interface and the container injects the right one. Adding a new payment method then touches no existing code.",t:[["extension","extensão"],["branch","desvio"],["inject","injetar"]],tip:""},
+{s:"java",q:"Explain the Liskov Substitution Principle and a way it gets violated.",a:"Any subtype must be usable wherever the parent type is expected, without breaking the caller. It gets violated when a subclass throws an unsupported operation or tightens a precondition. The textbook case is a Square extending Rectangle: setting width independently of height makes sense for a rectangle but breaks the square invariant, so code written against Rectangle behaves wrongly.",t:[["subtype","subtipo"],["precondition","pré-condição"],["invariant","invariante"]],tip:""},
+{s:"java",q:"What is the Interface Segregation Principle?",a:"Clients should not be forced to depend on methods they do not use. A fat interface with ten methods forces every implementation to deal with all of them, often by throwing unsupported operation for half. Splitting it into smaller, focused interfaces means each implementation only takes on what it actually does, and the dependencies in the code become honest.",t:[["fat interface","interface inchada"],["forced to","forçado a"],["focused","enxuto"]],tip:""},
+{s:"java",q:"Explain Dependency Inversion and how Spring implements it.",a:"High level modules should depend on abstractions, not on concrete implementations. So my service depends on a repository interface, not on a JPA class. Spring implements this through its container: I declare the dependency in the constructor and the framework injects the concrete bean at runtime. The payoff is testability, because in a unit test I inject a fake and never touch a database.",t:[["abstraction","abstração"],["concrete","concreto"],["at runtime","em tempo de execução"]],tip:"Termine sempre no benefício prático: testability."},
+{s:"java",q:"DRY is a good principle, but when should you not apply it?",a:"When two pieces of code look the same but change for different reasons. Extracting them couples two things that were only coincidentally similar, and the shared abstraction becomes a mess of flags and special cases. I have seen duplication removed too early cost far more than the duplication itself. My rule is to wait until the third occurrence before abstracting, so I can see the real shape of the pattern.",t:[["coincidentally","por coincidência"],["couple","acoplar"],["duplication","duplicação"]],tip:"Ouro em entrevista sênior — mostra maturidade, não decoreba."},
+{s:"java",q:"What makes a function good, from a clean code perspective?",a:"It does one thing, it says what it does in its name, and it operates at a single level of abstraction. Short is a consequence, not the goal. I also watch the parameter count, because more than three usually means a missing object. And I prefer no side effects, so a function named getUser does not quietly update a cache.",t:[["side effect","efeito colateral"],["level of abstraction","nível de abstração"],["consequence","consequência"]],tip:"'Short is a consequence, not the goal' — memorize."},
+{s:"java",q:"What is the N+1 query problem and how do you fix it?",a:"You run one query to fetch a list, then one extra query per item to load a relation, so a hundred rows become a hundred and one round trips. In JPA it usually comes from lazy loading inside a loop. I fix it with a join fetch, an entity graph, or a batch size setting, depending on the case. I catch it by enabling SQL logging in development and watching the query count, not by guessing.",t:[["round trip","ida e volta"],["lazy loading","carregamento tardio"],["fetch","buscar"]],tip:""},
+{s:"java",q:"Where does @Transactional silently fail to work?",a:"On self-invocation. Spring applies the transaction through a proxy, so if a method inside the same class calls another annotated method directly, the call never goes through the proxy and no transaction starts. It also does nothing on private methods, for the same reason. The fix is to move the transactional method to another bean, or inject a reference to self, though splitting the class is usually the cleaner answer.",t:[["proxy","proxy"],["self-invocation","auto-invocação"],["silently","silenciosamente"]],tip:"Pergunta clássica de armadilha. Acertar aqui vale muitos pontos."},
+{s:"java",q:"How would you design a retry with backoff for a flaky external call?",a:"First I decide whether the operation is safe to repeat, so idempotency comes before retries. Then exponential backoff with jitter, so a hundred clients do not all retry at the same instant and cause a thundering herd. I cap the number of attempts and the total time, and I only retry transient failures, never a validation error. And I pair it with a circuit breaker, so if the dependency is truly down we stop trying altogether.",t:[["jitter","variação aleatória"],["thundering herd","efeito manada"],["transient","transitório"],["cap","limitar"]],tip:"'idempotency comes before retries' mostra senioridade."},
+{s:"java",q:"How do you decide between synchronous REST and asynchronous messaging?",a:"If the caller needs the answer to continue, it is synchronous. If the caller only needs to know the request was accepted, messaging is better, because it decouples the services and absorbs traffic spikes. Messaging costs you eventual consistency and harder debugging, so I do not reach for it by default. In practice I use REST for queries and messaging for events that other services react to.",t:[["decouple","desacoplar"],["absorb spikes","absorver picos"],["eventual consistency","consistência eventual"]],tip:""},
+{s:"java",q:"What is the difference between == and equals, and why does it trip people up with Strings?",a:"== compares references, equals compares value, at least when the class implements it properly. Strings confuse people because the JVM interns literals, so two identical literals point to the same object and == happens to return true. Build the same string at runtime and == returns false. That is why comparing strings with == is a bug that passes your first test and fails in production.",t:[["reference","referência"],["intern","internar (pool)"],["literal","literal"]],tip:""},
+
+{s:"csharp",q:"What is the difference between a class and a struct in C#?",a:"A class is a reference type allocated on the heap, and a struct is a value type usually allocated on the stack and copied on assignment. Structs avoid heap allocations, which matters in hot paths, but copying a large struct is expensive. My rule is to use a struct only for small, immutable values like a coordinate or a money amount, and a class for everything else.",t:[["heap / stack","heap / pilha"],["value type","tipo por valor"],["assignment","atribuição"]],tip:""},
+{s:"csharp",q:"Explain async and await. How is it different from creating a thread?",a:"Async and await do not create threads. When the code hits an await on an I/O operation, the method returns control to the caller and the thread is released back to the pool. When the operation completes, execution resumes on a continuation. So it is about not blocking a thread while waiting, whereas creating a thread adds a new one. For I/O-bound work async scales far better; for CPU-bound work you actually want a thread or Task.Run.",t:[["continuation","continuação"],["thread pool","pool de threads"],["release","liberar"]],tip:"'async does not create threads' — essa frase sozinha já mostra domínio."},
+{s:"csharp",q:"What is the difference between IEnumerable and IQueryable?",a:"IEnumerable executes in memory, so once the data is materialized every filter runs on the client. IQueryable builds an expression tree that the provider, usually Entity Framework, translates into SQL, so the filter runs in the database. Returning IEnumerable from a repository by mistake means you pull the whole table and filter in memory, which works fine in development and dies in production.",t:[["expression tree","árvore de expressão"],["materialize","materializar"],["provider","provedor"]],tip:"O 'dies in production' mostra que você já viu isso acontecer."},
+{s:"csharp",q:"Explain the service lifetimes in ASP.NET Core dependency injection.",a:"Singleton is created once for the whole application. Scoped is created once per request, which is the usual choice for a DbContext. Transient is created every time it is requested. The classic mistake is injecting a scoped service into a singleton, because the scoped instance gets captured and lives far longer than it should, which leads to stale data or a disposed context.",t:[["lifetime","tempo de vida"],["captured","capturado"],["stale","desatualizado"]],tip:"'captured dependency' é o nome oficial desse bug — vale citar."},
+{s:"csharp",q:"What is deferred execution in LINQ?",a:"A LINQ query is not executed when it is defined, only when it is enumerated, for example by a foreach or by calling ToList. That means the query reflects the state of the data at enumeration time, not at definition time. It also means enumerating the same query twice hits the database twice. When I need the result more than once I materialize it with ToList and reuse it.",t:[["enumerate","percorrer"],["materialize","materializar"],["reuse","reutilizar"]],tip:""},
+{s:"csharp",q:"What is IDisposable and when do you implement it?",a:"IDisposable gives a deterministic way to release unmanaged resources, like file handles, sockets or database connections, instead of waiting for the garbage collector. I implement it whenever my class owns such a resource or owns another disposable. In consuming code I use a using statement so Dispose runs even if an exception is thrown.",t:[["unmanaged","não gerenciado"],["deterministic","determinístico"],["release","liberar"]],tip:""},
+{s:"csharp",q:"What are records in C# and how do they differ from classes?",a:"A record is a reference type with value-based equality and built-in support for immutability through init-only properties and the with expression. Two records with the same values are equal, whereas two classes with the same values are not. I use records for DTOs, API contracts and anything that represents data rather than behavior.",t:[["value-based equality","igualdade por valor"],["init-only","só na inicialização"],["with expression","expressão with"]],tip:""},
+{s:"csharp",q:"What is the difference between Task and Thread?",a:"A Thread is an actual operating system thread you create and manage. A Task is a higher level abstraction representing a unit of work that may or may not run on its own thread, and it is scheduled on the thread pool. Task gives you composition, cancellation and exception propagation for free. I almost never create a Thread directly anymore.",t:[["unit of work","unidade de trabalho"],["scheduled","agendado"],["propagation","propagação"]],tip:""},
+{s:"csharp",q:"Explain the middleware pipeline in ASP.NET Core.",a:"Each request passes through an ordered chain of middleware components, and each one can act before and after the next component runs. Order matters a lot: authentication has to come before authorization, and exception handling should be near the top so it wraps everything below it. I think of it as a set of nested wrappers around the endpoint.",t:[["pipeline","cadeia"],["ordered chain","cadeia ordenada"],["wrap","envolver"]],tip:"'Order matters a lot' + exemplo concreto é a resposta ideal."},
+{s:"csharp",q:"When would you use AsNoTracking in Entity Framework?",a:"On read-only queries. By default EF tracks every entity it returns so it can detect changes on save, which costs memory and time. If I am just returning data for a read endpoint and will never update those entities, AsNoTracking skips the snapshot and is noticeably faster on large result sets. I keep tracking on for anything I intend to modify.",t:[["tracking","rastreamento"],["snapshot","instantâneo"],["read-only","somente leitura"]],tip:""},
+{s:"csharp",q:"What problem do nullable reference types solve?",a:"They move null checking from runtime to compile time. With the feature enabled, a reference type is non-nullable by default and you write a question mark when null is legitimately possible, so the compiler warns when you dereference something that could be null. It does not eliminate null at runtime, especially across boundaries with older libraries, but it turns a whole class of production bugs into build warnings.",t:[["dereference","desreferenciar"],["compile time","tempo de compilação"],["boundary","fronteira"]],tip:""},
+{s:"csharp",q:"How do you handle exceptions well in a .NET API?",a:"I catch only what I can actually handle, and let everything else bubble up to a global exception handling middleware that maps exceptions to proper status codes and a consistent error response. I never swallow exceptions silently, and I avoid using exceptions for expected control flow, like a validation failure. And I make sure the log includes a correlation id so I can trace the request end to end.",t:[["bubble up","propagar"],["swallow","engolir"],["correlation id","id de correlação"]],tip:"'never swallow exceptions silently' é frase pronta."},
+{s:"csharp",q:"What are delegates, Func and Action?",a:"A delegate is a type-safe reference to a method, which is how C# passes behavior around. Func and Action are built-in generic delegates: Func returns a value and Action does not. In practice I use them for callbacks, for strategies, and for configuring behavior at registration time instead of building a whole interface for a single method.",t:[["type-safe","seguro em tipo"],["callback","retorno de chamada"],["strategy","estratégia"]],tip:""},
+{s:"csharp",q:"What are extension methods and when are they appropriate?",a:"They let you add methods to an existing type without modifying it or inheriting from it, by writing a static method with a this parameter. They are appropriate for small helpers on types you do not own, like a string or a third party class. They are not appropriate as a substitute for real design, because a pile of extension methods on a domain type usually means the behavior belongs in the type itself.",t:[["inherit","herdar"],["helper","auxiliar"],["substitute","substituto"]],tip:""},
+{s:"csharp",q:"Explain abstract, virtual and sealed.",a:"Abstract means there is no implementation and the derived class must provide one. Virtual means there is a default implementation that a derived class may override. Sealed prevents further inheritance or further overriding of a member. I use sealed more than most people, because closing a class by default makes the inheritance that does exist intentional.",t:[["derived class","classe derivada"],["override","sobrescrever"],["intentional","intencional"]],tip:""},
+{s:"csharp",q:"What is the difference between const and readonly?",a:"A const is resolved at compile time and baked into the calling assembly, so changing it in a library requires recompiling every consumer. A readonly field is set at runtime, either at declaration or in the constructor, so it can differ per instance and can hold a computed value. For anything public in a shared library I prefer readonly, precisely to avoid that recompilation trap.",t:[["compile time","tempo de compilação"],["assembly","assembly"],["consumer","consumidor"]],tip:""},
+{s:"csharp",q:"How do you manage configuration and secrets in .NET?",a:"Configuration comes from layered providers: appsettings, environment-specific files, environment variables and then a secret store, with later providers overriding earlier ones. Secrets never go in source control. Locally I use user secrets, and in a deployed environment I pull from a managed vault. I bind configuration to strongly typed options classes rather than reading raw strings all over the code.",t:[["layered","em camadas"],["override","sobrepor"],["vault","cofre"],["bind","vincular"]],tip:""},
+{s:"csharp",q:"Minimal APIs or Controllers — how do you choose?",a:"Minimal APIs are lighter and read well for small, focused services or a handful of endpoints. Controllers give you a conventional structure, filters, and model binding features that pay off once the surface grows and several people are working on it. For a microservice with a dozen endpoints I am happy with minimal APIs; for a larger application I still reach for controllers.",t:[["surface","escopo"],["conventional","convencional"],["pay off","compensar"]],tip:""},
+{s:"csharp",q:"How is SOLID applied concretely in an ASP.NET Core application?",a:"Dependency inversion is the most visible one, because the built-in container makes constructor injection the default way to wire things. Single responsibility shows up in keeping controllers thin, so they orchestrate and delegate rather than hold business rules. Interface segregation shows up in narrow service interfaces instead of one god service. The framework nudges you toward SOLID, but it does not enforce it.",t:[["wire","conectar"],["thin controller","controller enxuto"],["enforce","impor"]],tip:"'The framework nudges you but does not enforce it' soa maduro."},
+{s:"csharp",q:"How do you write a unit test for a service that depends on a database?",a:"I depend on an abstraction, not on the concrete context, so in the test I inject a fake or a mock and assert on behavior rather than on SQL. For anything where the query itself is the logic, a unit test with a mock proves nothing, so I write an integration test against a real database in a container. The rule I follow is to mock what I own and use the real thing for what I do not.",t:[["mock","dublê"],["assert","verificar"],["container","contêiner"]],tip:"'mock what I own' é um princípio conhecido e soa muito bem."},
+
+{s:"react",q:"What is the virtual DOM and why does it exist?",a:"It is an in-memory representation of the UI. When state changes, React builds a new tree, compares it with the previous one, and applies only the differences to the real DOM. It exists because touching the real DOM is expensive, so batching and minimizing those operations is a big win. The point is not that it is magically fast, it is that it lets you write declarative code and still get reasonable performance.",t:[["diffing","comparação"],["batching","agrupamento"],["declarative","declarativo"]],tip:""},
+{s:"react",q:"What is the difference between useState and useRef?",a:"Updating state triggers a re-render, updating a ref does not. So I use state for anything the user should see, and a ref for values I need to persist across renders without causing one, like a timer id, a previous value, or a DOM node. A common bug is storing something in state that nothing renders, which just causes extra renders for no reason.",t:[["re-render","re-renderizar"],["persist","persistir"],["trigger","disparar"]],tip:""},
+{s:"react",q:"Explain the useEffect dependency array and cleanup function.",a:"The dependency array tells React when to re-run the effect: on every render if omitted, once if empty, or whenever a listed value changes. The function you return is the cleanup, and it runs before the next effect and on unmount. Skipping cleanup on subscriptions or timers is the classic memory leak. Missing a dependency gives you a stale closure, where the effect keeps reading an old value.",t:[["cleanup","limpeza"],["unmount","desmontar"],["stale closure","closure obsoleto"]],tip:"'stale closure' é o termo exato — usar ele mostra domínio."},
+{s:"react",q:"Why do keys matter in a list, and why is the index a bad key?",a:"Keys let React match elements between renders so it can reuse the right ones instead of recreating them. Using the array index breaks that as soon as the list is reordered, filtered or has items inserted, because the index no longer identifies the same item. The visible symptom is state attaching to the wrong row, like a checked checkbox jumping to a different item.",t:[["reorder","reordenar"],["identify","identificar"],["symptom","sintoma"]],tip:"O exemplo do checkbox pulando é concreto e memorável."},
+{s:"react",q:"What is the difference between a controlled and an uncontrolled component?",a:"In a controlled component React state is the source of truth and the input value comes from state on every render. In an uncontrolled one the DOM keeps the value and you read it with a ref when you need it. Controlled is the default I reach for because validation and conditional logic are straightforward. Uncontrolled is fine for simple forms or when integrating a non-React widget.",t:[["source of truth","fonte da verdade"],["straightforward","direto"],["widget","componente"]],tip:""},
+{s:"react",q:"When are useMemo and useCallback actually worth using?",a:"When the computation is genuinely expensive, or when the value is a dependency of something that relies on referential equality, like a memoized child or an effect. They are not free, since they cost memory and add a comparison on every render. Wrapping everything by default makes the code noisier without measurable gain. I profile first and memoize where the profiler shows a problem.",t:[["referential equality","igualdade referencial"],["profile","medir"],["noisier","mais poluído"]],tip:"'I profile first' evita parecer que você otimiza no chute."},
+{s:"react",q:"When should you use Context, and what is its cost?",a:"Context is good for values that are genuinely global and change rarely, like theme, locale or the authenticated user. The cost is that every consumer re-renders when the context value changes, so putting frequently changing state in a single context makes the whole subtree re-render. When that happens I split the context, or move to a state library built for selective subscriptions.",t:[["consumer","consumidor"],["subtree","subárvore"],["subscription","inscrição"]],tip:""},
+{s:"react",q:"What causes unnecessary re-renders and how do you find them?",a:"Usually a new object, array or function created inline on every render and passed to a memoized child, or state living higher in the tree than it needs to. I find them with the React Profiler, which shows what rendered and why. The first fix is almost always structural, moving state down or splitting a component, rather than sprinkling memo everywhere.",t:[["inline","em linha"],["profiler","perfilador"],["sprinkle","espalhar"]],tip:"'The first fix is structural' — resposta de sênior."},
+{s:"react",q:"What makes a good custom hook?",a:"It encapsulates behavior, not markup, and it has a clear single purpose with a small return surface. A good one hides the wiring, like subscriptions and cleanup, so the component reads as intent. I extract a hook when the same stateful logic appears in more than one component, or when a component has so much effect logic that the rendering gets buried.",t:[["encapsulate","encapsular"],["wiring","ligação"],["buried","escondido"]],tip:""},
+{s:"react",q:"What are error boundaries and what do they not catch?",a:"An error boundary is a component that catches rendering errors in its subtree and shows a fallback instead of unmounting the whole app. They do not catch errors in event handlers, in asynchronous code, or on the server. So I still handle promise rejections explicitly. I usually place boundaries around independent regions, so one broken widget does not take down the page.",t:[["fallback","alternativa"],["subtree","subárvore"],["rejection","rejeição"]],tip:""},
+{s:"react",q:"What changed with React Server Components?",a:"Server components render on the server and send a serialized result, so their code and their dependencies never reach the browser bundle. They can read data directly, which removes a whole layer of client fetching. The trade-off is that they cannot use state or effects, so interactivity still lives in client components. The mental model becomes deciding, per component, where it should run.",t:[["bundle","pacote"],["serialized","serializado"],["trade-off","contrapartida"]],tip:""},
+{s:"react",q:"How do Suspense and lazy loading work together?",a:"Lazy defers loading a component's code until it is actually rendered, and Suspense provides the boundary that shows a fallback while that happens. Practically it means the initial bundle only contains what the first screen needs, and heavier routes load on demand. I put Suspense boundaries at route level and around genuinely heavy widgets, not around every component.",t:[["defer","adiar"],["on demand","sob demanda"],["boundary","limite"]],tip:""},
+{s:"react",q:"What is prop drilling and what are the alternatives?",a:"It is passing a prop through several layers of components that do not use it, just to reach a deep child. The alternatives are composition, where you pass elements as children instead of data down a chain, Context for genuinely shared values, or a state library. I try composition first, because it usually reveals that the tree was structured wrong rather than that it needs a global store.",t:[["drill","atravessar"],["composition","composição"],["global store","store global"]],tip:"'composition first' separa quem entende React de quem só usa."},
+{s:"react",q:"How do you choose a state management approach?",a:"I start by separating server state from client state, because they have different problems. Server data belongs in a data fetching library that handles caching, revalidation and loading states. What is left is usually small, and local state plus a bit of context handles it. I only bring in a global store when there is genuinely shared, frequently changing client state, and I can name what it is.",t:[["revalidation","revalidação"],["caching","cache"],["left over","restante"]],tip:"Separar server state de client state é o enquadramento mais forte."},
+{s:"react",q:"How do you test a React component?",a:"I test behavior from the user's point of view, querying by role and text rather than by implementation details, and asserting on what the user would see. That way a refactor that keeps behavior does not break the test. I mock at the network boundary instead of mocking internal modules. And I keep a small number of end to end tests for the critical flows.",t:[["query by role","buscar por papel"],["implementation detail","detalhe de implementação"],["refactor","refatorar"]],tip:""},
+{s:"react",q:"When do you reach for useReducer instead of useState?",a:"When several pieces of state change together, or when the next state depends on the previous one in non-trivial ways. A reducer puts all the transitions in one place, so the logic is testable without rendering anything, and the component just dispatches intent. If it is a single boolean or a single string, useState is clearly simpler.",t:[["transition","transição"],["dispatch","despachar"],["non-trivial","não trivial"]],tip:""},
+{s:"react",q:"How do you render a very large list efficiently?",a:"With virtualization: only the rows visible in the viewport are actually in the DOM, plus a small buffer. Everything else is replaced by spacing. That keeps the DOM node count constant no matter how many items there are. Alongside that I make sure rows are memoized and that the row component does not receive a new function reference on every render.",t:[["virtualization","virtualização"],["viewport","área visível"],["buffer","margem"]],tip:""},
+{s:"react",q:"How do you handle data fetching and its edge cases?",a:"I use a data library rather than raw effects, because the hard parts are not the request, they are caching, deduplication, retries, race conditions between responses, and knowing when data is stale. The edge case people forget is the out of order response, where a slow earlier request resolves after a newer one and overwrites fresh data. A library handles that; hand written effects usually do not.",t:[["deduplication","deduplicação"],["out of order","fora de ordem"],["stale","desatualizado"]],tip:"Citar 'out of order response' impressiona — poucos lembram."},
+{s:"react",q:"What accessibility basics do you apply in React?",a:"Semantic elements first, so a button is a button and not a div with a click handler. Labels tied to inputs, visible focus states, and keyboard operability for anything interactive. For dynamic content I make sure changes are announced, and for modals I manage focus so it is trapped and returned when closing. Most of it is standard HTML discipline rather than anything React specific.",t:[["semantic","semântico"],["focus trap","aprisionamento de foco"],["announced","anunciado"]],tip:"Você já entregou coisas WCAG AA — cite como experiência real."},
+{s:"react",q:"What is the difference between state and props?",a:"Props come from the parent and are read-only inside the component. State is owned by the component and it is what the component controls and mutates through its setter. When two components need the same value, I lift it to their closest common parent and pass it down as props, so there is a single source of truth instead of two copies drifting apart.",t:[["read-only","somente leitura"],["lift state","elevar o estado"],["drift apart","divergir"]],tip:""},
+
+{s:"angular",q:"How is Angular architecturally different from React?",a:"Angular is a full framework with routing, HTTP, forms, dependency injection and testing built in, and it is opinionated about how you structure an application. React is a library focused on the view, and you assemble the rest yourself. Angular also uses TypeScript and decorators as a first class part of the model rather than an option. The trade-off is less freedom in exchange for far more consistency across a large team.",t:[["opinionated","opinativo"],["assemble","montar"],["consistency","consistência"]],tip:"'less freedom for more consistency' resume bem e soa neutro."},
+{s:"angular",q:"How does dependency injection work in Angular?",a:"Angular has a hierarchical injector. A service provided in root is a single instance for the whole application, and a service provided at component level gets a new instance per component instance, which is scoped to that subtree. I declare the dependency in the constructor and the injector resolves it by token. That hierarchy is useful when I deliberately want isolated state for a feature.",t:[["hierarchical","hierárquico"],["injector","injetor"],["token","token"]],tip:""},
+{s:"angular",q:"Explain change detection and what OnPush changes.",a:"By default Angular checks the whole component tree whenever something might have changed, triggered by Zone.js patching async operations. With OnPush, a component is only checked when an input reference changes, when an event originates inside it, or when an observable it subscribes to with the async pipe emits. It cuts a lot of unnecessary work, but it requires immutable updates, because mutating an object in place will not change the reference and the view will not update.",t:[["patch","interceptar"],["reference","referência"],["emit","emitir"]],tip:"'requires immutable updates' é a pegadinha que separa quem usa de quem entende."},
+{s:"angular",q:"What is the difference between an Observable and a Promise?",a:"A Promise resolves once and starts immediately. An Observable can emit many values over time, it is lazy so nothing happens until you subscribe, and it can be cancelled by unsubscribing. That matters for things like a search field, where I can cancel the previous request when the user types again. Observables also come with operators for composition, which is most of RxJS.",t:[["emit","emitir"],["lazy","tardio"],["unsubscribe","cancelar inscrição"]],tip:"O exemplo do campo de busca é o mais didático — use ele."},
+{s:"angular",q:"Which RxJS operators do you use most, and for what?",a:"switchMap for typeahead style requests, because it cancels the previous inner request when a new value arrives. debounceTime and distinctUntilChanged before it, so I do not fire on every keystroke. combineLatest when a view depends on several streams. And takeUntil or takeUntilDestroyed to complete subscriptions when the component is destroyed.",t:[["typeahead","autocompletar"],["keystroke","tecla digitada"],["stream","fluxo"]],tip:"switchMap vs mergeMap é a pergunta seguinte quase garantida."},
+{s:"angular",q:"Walk me through the main component lifecycle hooks.",a:"ngOnInit runs once after the first inputs are set, and it is where I put initialization that depends on inputs, not the constructor. ngOnChanges runs whenever an input changes. ngAfterViewInit runs once the view and child views exist, so that is where I touch the DOM or a view child. ngOnDestroy is where I clean up subscriptions and timers.",t:[["hook","gancho"],["initialization","inicialização"],["clean up","limpar"]],tip:"Dizer 'not the constructor' já responde a pergunta de acompanhamento."},
+{s:"angular",q:"What are standalone components and why did Angular move that way?",a:"A standalone component declares its own imports instead of being declared inside an NgModule. It removes a layer of indirection where you had to look in a module file to understand what a component could use. It also makes lazy loading simpler, since you can load a component directly. New applications default to standalone, and modules are mostly a legacy concern now.",t:[["indirection","indireção"],["declare","declarar"],["legacy","legado"]],tip:""},
+{s:"angular",q:"What are signals and what problem do they solve?",a:"A signal is a reactive value that knows exactly which parts of the view depend on it, so a change updates only those. That gives fine grained reactivity without Zone.js checking the whole tree, and it makes the reactive model much easier to read than nested observables for simple state. Computed signals derive values automatically, and effects react to changes. It is the direction Angular is moving for component state.",t:[["fine grained","granular"],["derive","derivar"],["nested","aninhado"]],tip:"Tema quente. Mostra que você acompanhou o Angular recente."},
+{s:"angular",q:"Reactive forms or template-driven forms — how do you choose?",a:"Reactive forms define the model in the class, so validation and dynamic behavior are explicit and easy to unit test. Template-driven forms keep it in the template and are quicker for something trivial. For anything with conditional fields, cross field validation or dynamic controls, I use reactive forms, because the logic belongs in code where I can test it.",t:[["cross field","entre campos"],["explicit","explícito"],["trivial","trivial"]],tip:""},
+{s:"angular",q:"What is the difference between a pure and an impure pipe?",a:"A pure pipe only re-runs when its input reference changes, which is the default and is cheap. An impure pipe runs on every change detection cycle, which can be many times per second and is a common performance mistake. If I need to react to mutations inside an object, I would rather change the data flow to produce a new reference than mark the pipe impure.",t:[["mutation","mutação"],["cycle","ciclo"],["cheap","barato"]],tip:""},
+{s:"angular",q:"How do you set up routing with lazy loading?",a:"I define routes with loadComponent or loadChildren, so the code for a feature is only fetched when the user navigates there. That keeps the initial bundle small. I combine it with guards for access control and with preloading strategies when I know a route is very likely to be visited next.",t:[["navigate","navegar"],["preloading","pré-carregamento"],["initial bundle","pacote inicial"]],tip:""},
+{s:"angular",q:"What are HTTP interceptors used for?",a:"They sit in the middle of every HTTP request and response, so they are the right place for cross cutting concerns: attaching an auth token, adding correlation headers, centralized error handling, retry logic and loading indicators. The main thing to remember is that a request is immutable, so I clone it with the change rather than modifying it in place.",t:[["cross cutting","transversal"],["clone","clonar"],["in place","no lugar"]],tip:"Mencionar o clone mostra que você já escreveu um de verdade."},
+{s:"angular",q:"What are route guards and how do you use them?",a:"Guards decide whether navigation can proceed. CanActivate checks whether the user may enter a route, typically for authentication or roles. CanDeactivate blocks leaving a page with unsaved changes. Resolvers fetch data before the route activates. I keep guards thin, delegating the actual decision to a service so it stays testable.",t:[["proceed","prosseguir"],["unsaved","não salvo"],["delegate","delegar"]],tip:""},
+{s:"angular",q:"How do you avoid memory leaks from subscriptions?",a:"The safest option is the async pipe, because the template subscribes and unsubscribes for you. When I must subscribe manually, I complete with takeUntilDestroyed or a destroy subject in ngOnDestroy. The leak is real: without it, a component that is destroyed and recreated on every navigation stacks up subscriptions that keep firing.",t:[["leak","vazamento"],["stack up","acumular"],["fire","disparar"]],tip:""},
+{s:"angular",q:"What is the difference between a smart and a presentational component?",a:"A smart component knows about services and data, it fetches and coordinates. A presentational one only receives inputs and emits outputs, so it has no idea where the data came from. Keeping that split makes the presentational parts trivially reusable and testable, and it concentrates the messy coordination in a few places instead of spreading it everywhere.",t:[["coordinate","coordenar"],["emit outputs","emitir saídas"],["spread","espalhar"]],tip:""},
+{s:"angular",q:"What changed with the new control flow syntax?",a:"The block syntax replaces the structural directives, so instead of ngIf and ngFor you write if and for blocks directly in the template. It reads more like normal code, it does not need an extra import, and it is faster because it does not go through the directive machinery. It also has a built-in empty case for loops, which used to need a separate condition.",t:[["structural directive","diretiva estrutural"],["machinery","maquinaria"],["built-in","embutido"]],tip:""},
+{s:"angular",q:"How do you share state between components?",a:"For a parent and child, inputs and outputs are enough and I keep it that way. For anything wider, a service holds the state, and components read from it, either as an observable or as a signal. Providing that service in root makes it application wide, while providing it at a component makes it scoped to that feature, which is often what I actually want.",t:[["scoped","com escopo"],["application wide","por toda a aplicação"],["read from","ler de"]],tip:""},
+{s:"angular",q:"How do you test an Angular component?",a:"I use TestBed to configure a testing module with the component and stubbed dependencies, then assert on rendered output rather than internal fields. For HTTP I use the testing controller so I can flush responses and assert what was requested. For pure logic in a service, I skip TestBed entirely and just instantiate the class, which is much faster.",t:[["stub","substituto"],["flush","despachar"],["instantiate","instanciar"]],tip:""},
+];
+
+/* ============ STATE ============ */
+let curTab="pitch", lang="en", filter="all", search="", reviewOnly=false;
+let xp=0, marks={}, opened={}, lastLv=0;
+const KEY="celson-interview-prep-v1";
+
+async function load(){
+  try{
+    const r=await window.storage.get(KEY);
+    if(r&&r.value){const d=JSON.parse(r.value);
+      xp=d.xp||0;marks=d.marks||{};opened=d.opened||{};lang=d.lang||"en";
+      lastLv=Math.min(Math.floor(xp/100),9);}
+  }catch(e){/* primeira vez, nada salvo */}
+  setLang(lang); updXP(); renderDrill();
+}
+let saveTimer;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    const d=document.getElementById('saveDot');
+    try{
+      await window.storage.set(KEY,JSON.stringify({xp,marks,opened,lang}));
+      d.textContent="salvo";d.style.color="var(--green)";
+      setTimeout(()=>{d.textContent="·";d.style.color="var(--muted)";},1300);
+    }catch(e){d.textContent="não salvo";d.style.color="var(--red)";}
+  },400);
+}
+function levelInfo(){const lv=Math.min(Math.floor(xp/100),9);return{lv,name:LEVELS[lv],base:lv*100,next:(lv+1)*100};}
+function updXP(){
+  const L=levelInfo();
+  document.getElementById('xpNow').textContent=xp;
+  document.getElementById('xpNext').textContent=L.next;
+  document.getElementById('lvlName').textContent=`Level ${L.lv+1} · ${L.name}`;
+  document.getElementById('xpFill').style.width=Math.min(((xp-L.base)/(L.next-L.base))*100,100)+'%';
+}
+function addXP(n){const L0=levelInfo();xp+=n;const L=levelInfo();
+  if(L.lv>lastLv){lastLv=L.lv;toast(`⚡ Level up — ${L.name}!`);}updXP();save();}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2100);}
+function speak(t){
+  if(!window.speechSynthesis){toast("Áudio indisponível aqui");return;}
+  const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.92;
+  const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.startsWith('en'));if(v)u.voice=v;
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+
+/* ============ TABS ============ */
+function tab(k){
+  curTab=k;
+  document.getElementById('mtPitch').classList.toggle('on',k==='pitch');
+  document.getElementById('mtDrill').classList.toggle('on',k==='drill');
+  document.getElementById('p-pitch').classList.toggle('on',k==='pitch');
+  document.getElementById('p-drill').classList.toggle('on',k==='drill');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============ PITCH ============ */
+function setLang(l){
+  lang=l;document.body.className="lang-"+l;
+  document.getElementById('bEn').classList.toggle('on',l==='en');
+  document.getElementById('bPt').classList.toggle('on',l==='pt');
+  document.getElementById('fTitle').textContent=l==='en'?"FULL PITCH":"PITCH COMPLETO";
+  renderPitch();save();
+}
+function renderPitch(){
+  const B=BEATS[lang];
+  document.getElementById('beats').innerHTML=B.map((b,i)=>`
+    <div class="beat">
+      <div class="bhead">
+        <span class="bnum">${i+1}</span><span class="btitle">${b.t}</span>
+        <span class="bgoal">${b.g}</span>
+        ${lang==='en'?`<button class="spk" style="margin-left:auto" onclick="speak(\`${b.x.replace(/`/g,'')}\`)">🔊</button>`:''}
+      </div>
+      <div class="btext">${b.x}</div>
+      <div class="bnote">💡 ${b.n}</div>
+    </div>`).join('');
+  const full=B.map(b=>b.x).join(' ');
+  document.getElementById('fullText').innerHTML=B.map(b=>`<p>${b.x}</p>`).join('');
+  const w=full.split(/\s+/).length;
+  document.getElementById('wc').textContent=`${w} palavras · ~${Math.round(w/2.5)}s falando`;
+  document.getElementById('qas').innerHTML=QAS[lang].map((x,i)=>`
+    <div class="qa" id="qa${i}">
+      <div class="qah" onclick="tq(${i})"><span class="ar">▶</span><span class="qq">${x.q}</span></div>
+      <div class="qab"><div class="qai">
+        <div class="ansbox">${x.a}${lang==='en'?` <button class="spk" style="vertical-align:middle" onclick="event.stopPropagation();speak(\`${x.a.replace(/`/g,'').replace(/'/g,'')}\`)">🔊</button>`:''}</div>
+        <div class="warn">⚠ ${x.w}</div>
+      </div></div>
+    </div>`).join('');
+}
+function tq(i){document.getElementById('qa'+i).classList.toggle('open');}
+function speakFull(){
+  if(lang!=='en'){toast("Áudio disponível só no modo EN");return;}
+  speak(BEATS.en.map(b=>b.x).join(' '));
+}
+let tSec=0,tRun=null;
+function toggleTimer(){
+  const btn=document.getElementById('tBtn');
+  if(tRun){clearInterval(tRun);tRun=null;btn.textContent="▶ Cronometrar";}
+  else{tSec=0;btn.textContent="■ Parar";
+    tRun=setInterval(()=>{tSec++;
+      const m=Math.floor(tSec/60),s=tSec%60;
+      const el=document.getElementById('timer');
+      el.textContent=`${m}:${String(s).padStart(2,'0')}`;
+      el.style.color=tSec>90?"var(--red)":tSec>75?"var(--amber)":"var(--green)";
+    },1000);}
+}
+
+/* ============ DRILL ============ */
+let order=DB.map((_,i)=>i);
+function chips(){
+  const c=document.getElementById('chips');
+  const counts={all:DB.length};
+  Object.keys(STACKS).forEach(k=>counts[k]=DB.filter(d=>d.s===k).length);
+  const list=[["all","Todas"],...Object.entries(STACKS)];
+  c.innerHTML=list.map(([k,label])=>{
+    const key=k==='csharp'?'cs':k==='angular'?'ng':k;
+    const dot=k==="all"?"":`<span class="dot" style="background:var(--${key})"></span>`;
+    return `<button class="chip ${filter===k?'on':''}" data-s="${k}" onclick="setFilter('${k}')">${dot}${label} <span class="ct">${counts[k]}</span></button>`;
+  }).join('');
+}
+function setFilter(k){filter=k;chips();renderDrill();}
+function toggleReview(){reviewOnly=!reviewOnly;
+  document.getElementById('btnReview').classList.toggle('on',reviewOnly);renderDrill();}
+function shuffleQs(){for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));
+  [order[i],order[j]]=[order[j],order[i]];}renderDrill();toast("embaralhado 🔀");}
+function collapseAll(){opened={};save();renderDrill();}
+function renderDrill(){
+  const root=document.getElementById('list');
+  const items=order.map(i=>({...DB[i],i})).filter(d=>{
+    if(filter!=="all"&&d.s!==filter)return false;
+    if(reviewOnly&&marks[d.i]!=="review")return false;
+    if(search){const s=search.toLowerCase();
+      if(!(d.q.toLowerCase().includes(s)||d.a.toLowerCase().includes(s)))return false;}
+    return true;});
+  document.getElementById('count').innerHTML=
+    `<b>${items.length}</b> questõe${items.length!==1?'s':''} · <b>${Object.keys(marks).length}</b> de ${DB.length} respondidas`;
+  if(!items.length){root.innerHTML='<div class="empty">Nada corresponde a esse filtro.<br>Tente limpar a busca ou trocar de stack.</div>';return;}
+  root.innerHTML=items.map(d=>{
+    const m=marks[d.i],op=opened[d.i];
+    const safe=d.a.replace(/`/g,'').replace(/'/g,'');
+    return `<div class="q ${m==='known'?'known':''} ${m==='review'?'review':''} ${op?'open':''}" id="q${d.i}">
+      <div class="qhead" onclick="toggleQ(${d.i})">
+        <span class="tag ${d.s}">${STACKS[d.s]}</span>
+        <span class="qtext">${d.q}</span><span class="qnum">#${d.i+1}</span>
+      </div>
+      <div class="qbody"><div class="inner">
+        <div class="alabel">MODEL ANSWER <button class="spk" onclick="event.stopPropagation();speak(\`${safe}\`)">🔊</button></div>
+        <div class="answer">${d.a}</div>
+        <div class="terms">${d.t.map(x=>`<span class="term"><b>${x[0]}</b> <i>· ${x[1]}</i></span>`).join('')}</div>
+        ${d.tip?`<div class="tipbox">💡 ${d.tip}</div>`:''}
+        <div class="marks">
+          <button class="k ${m==='known'?'on':''}" onclick="event.stopPropagation();mark(${d.i},'known')">Got it ✓</button>
+          <button class="r ${m==='review'?'on':''}" onclick="event.stopPropagation();mark(${d.i},'review')">Rever ↻</button>
+        </div>
+      </div></div></div>`;}).join('');
+}
+function toggleQ(i){opened[i]=!opened[i];
+  document.getElementById('q'+i).classList.toggle('open',opened[i]);save();}
+function mark(i,v){
+  const first=!marks[i];marks[i]=v;
+  if(first)addXP(v==='known'?10:6);else{updXP();save();}
+  if(v==='review'&&first)toast("marcado pra rever — é aí que se aprende");
+  renderDrill();
+}
+document.getElementById('search').addEventListener('input',e=>{search=e.target.value;renderDrill();});
+
+chips();load();
+if(window.speechSynthesis)speechSynthesis.getVoices();
+</script>
+</body>
+</html>

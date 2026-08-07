@@ -1,0 +1,21 @@
+# Claude Code local (machine-specific, not shareable)
+.claude/settings.local.json
+
+# Node / future Next.js + NestJS work
+node_modules/
+dist/
+.next/
+build/
+out/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
