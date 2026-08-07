@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/*
+  Design tokens ported from interview_prep_celson.html (see
+  ../docs/LEGACY-EXTRACTION.md). This is a first pass, not a locked-in
+  decision — whether the dark/amber "dev tool" aesthetic is right for the
+  full app (vs. something warmer) is still open.
+*/
+:root {
+  --ink: #14161a;
+  --panel: #1e2126;
+  --panel-2: #262a30;
+  --panel-3: #2f343b;
+  --amber: #f5a623;
+  --amber-d: #c77f16;
+  --paper: #e8e6e1;
+  --muted: #8a8f98;
+  --line: #31353c;
+  --java: #e8873f;
+  --cs: #9b7ede;
+  --react: #5ac8e6;
+  --ng: #e05c5c;
+  --green: #5fbf7a;
+  --red: #e06666;
+
+  --background: var(--ink);
+  --foreground: var(--paper);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-panel-3: var(--panel-3);
+  --color-amber: var(--amber);
+  --color-amber-d: var(--amber-d);
+  --color-paper: var(--paper);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-java: var(--java);
+  --color-cs: var(--cs);
+  --color-react: var(--react);
+  --color-ng: var(--ng);
+  --color-green: var(--green);
+  --color-red: var(--red);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
